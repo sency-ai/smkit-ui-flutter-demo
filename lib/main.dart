@@ -16,6 +16,7 @@ import 'FeatureExamplesScreen.dart';
 import 'live_controls.dart';
 import 'SdkToolsScreen.dart';
 import 'demo_presets.dart';
+import 'workout_programs.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
@@ -377,6 +378,20 @@ class _MyAppState extends State<MyApp> {
                                   ],
                                 ),
                                 const SizedBox(height: 8),
+                                FilledButton.icon(
+                                  icon: const Icon(Icons.fitness_center),
+                                  label: const Text(
+                                    'Program 1 · Strength sets',
+                                  ),
+                                  onPressed: () =>
+                                      _startPreset('Program 1', program1()),
+                                ),
+                                FilledButton.icon(
+                                  icon: const Icon(Icons.repeat),
+                                  label: const Text('Program 2 · Circuit'),
+                                  onPressed: () =>
+                                      _startPreset('Program 2', program2()),
+                                ),
                                 FilledButton.icon(
                                   icon: const Icon(Icons.self_improvement),
                                   label: Text(
