@@ -11,6 +11,12 @@ enum DemoEndExercisePreference { timer, targetBased }
 
 enum DemoCounterPreference { defaultBased, perfectOnly }
 
+/// Automatic follows environment classification.
+enum DemoPlaceCoachLine { automatic, on, off }
+
+/// Testing only: forces the classified environment.
+enum DemoForcedEnvironment { none, indoor, outdoor }
+
 class DemoSettings {
   bool configureHighlightsOnNextLaunch = false;
 
@@ -61,6 +67,36 @@ class DemoSettings {
   bool enableWatchCompanion = false;
   bool enableHeartRateRest = false;
   int heartRateRestThreshold = 160;
+
+  // Heart rate (SDK 2.7.6 / 2.0.3). Needs updateLiveHeartRate samples.
+  /// Sends simulated samples with updateLiveHeartRate during sessions.
+  bool simulateHeartRate = false;
+  bool enableSmartHeartRateRest = false;
+  bool enableHeartRateRecoveryRest = false;
+  /// 0 leaves the profile age unset.
+  int heartRateProfileAge = 0;
+  /// 0 leaves the profile resting rate unset.
+  int heartRateProfileRestingBpm = 0;
+
+  // Exercise switches and coaching.
+  bool propagateExerciseSwitches = false;
+  bool propagateHostExerciseSwitches = false;
+  bool adaptiveCorrectionEasing = false;
+  bool enableVisualFeedbacks = false;
+
+  // Indoor / outdoor environment.
+  bool enableEnvironmentClassification = false;
+  bool enableOutdoorChairSwapSuggestion = false;
+  bool enableOutdoorFloorSwapSuggestion = false;
+  bool enableOutdoorWallSwapSuggestion = false;
+  bool enableLightingHints = false;
+  DemoPlaceCoachLine placeCoachLine = DemoPlaceCoachLine.automatic;
+  DemoForcedEnvironment forcedEnvironment = DemoForcedEnvironment.none;
+
+  // Replay integrity (a camera filming a screen).
+  bool enableReplayIntegrity = false;
+  bool replayIntegrityBlocksCounting = false;
+  bool replayIntegrityChallengesEnabled = false;
   bool startTimerOnFirstActivity = true;
   bool enablePhoneMovementCountPrevention = false;
   bool enableVariationMismatchFeedback = false;
@@ -158,6 +194,35 @@ class DemoSettings {
     enableIntelligenceRest: enableIntelligenceRest,
     enableHeartRateRest: enableHeartRateRest,
     heartRateRestThreshold: heartRateRestThreshold,
+    enableSmartHeartRateRest: enableSmartHeartRateRest,
+    enableHeartRateRecoveryRest: enableHeartRateRecoveryRest,
+    heartRateProfile: SMKitHeartRateProfile(
+      age: heartRateProfileAge > 0 ? heartRateProfileAge : null,
+      restingHeartRate: heartRateProfileRestingBpm > 0
+          ? heartRateProfileRestingBpm
+          : null,
+    ),
+    propagateExerciseSwitches: propagateExerciseSwitches,
+    propagateHostExerciseSwitches: propagateHostExerciseSwitches,
+    adaptiveCorrectionEasing: adaptiveCorrectionEasing,
+    enableVisualFeedbacks: enableVisualFeedbacks,
+    enableEnvironmentClassification: enableEnvironmentClassification,
+    enableOutdoorChairSwapSuggestion: enableOutdoorChairSwapSuggestion,
+    enableOutdoorFloorSwapSuggestion: enableOutdoorFloorSwapSuggestion,
+    enableOutdoorWallSwapSuggestion: enableOutdoorWallSwapSuggestion,
+    enableLightingHints: enableLightingHints,
+    enablePlaceCoachLine: switch (placeCoachLine) {
+      DemoPlaceCoachLine.automatic => null,
+      DemoPlaceCoachLine.on => true,
+      DemoPlaceCoachLine.off => false,
+    },
+    // An empty string clears a previously forced environment.
+    forcedEnvironmentForTesting: forcedEnvironment == DemoForcedEnvironment.none
+        ? ''
+        : forcedEnvironment.name,
+    enableReplayIntegrity: enableReplayIntegrity,
+    replayIntegrityBlocksCounting: replayIntegrityBlocksCounting,
+    replayIntegrityChallengesEnabled: replayIntegrityChallengesEnabled,
     allowAudioMixing: allowAudioMixing,
     showExternalAudioControl: showExternalAudioControl,
     playPhoneCalibrationAudio: playPhoneCalibrationAudio,
@@ -282,6 +347,8 @@ extension DemoDisplayNames on Object {
       SmKitPoseModelChoice value => value.name,
       SMKitModelDownloadPolicy value => value.name,
       SMKitRowingFeedbackLevel value => value.name,
+      DemoPlaceCoachLine value => value.name,
+      DemoForcedEnvironment value => value.name,
       _ => toString(),
     };
     return name
@@ -305,6 +372,7 @@ extension DemoColorTheme on SMKitColorTheme {
     SMKitColorTheme.silver => '#C0C0C0',
     SMKitColorTheme.gold => '#FFD700',
     SMKitColorTheme.pink => '#FF69B4',
+    SMKitColorTheme.ocean => '#7FD8F5',
   };
 
   Color get materialColor =>

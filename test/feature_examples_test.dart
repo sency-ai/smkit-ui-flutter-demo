@@ -8,12 +8,40 @@ Map<String, dynamic> _exercise(String title) {
 }
 
 void main() {
-  test('every example builds a one-exercise workout with an id', () {
+  test('every example builds a workout with an id', () {
     for (final example in FeatureExample.all) {
       final json = example.build().toJson();
       expect(json['id'], isNotEmpty, reason: example.title);
-      expect(json['exercises'], hasLength(1), reason: example.title);
+      expect(json['exercises'], isNotEmpty, reason: example.title);
     }
+  });
+
+  test('1.6.3 exercise options reach the payload', () {
+    List<Map<String, dynamic>> exercises(String title) =>
+        (FeatureExample.all
+                    .firstWhere((e) => e.title == title)
+                    .build()
+                    .toJson()['exercises']
+                as List)
+            .cast<Map<String, dynamic>>();
+
+    final swaps = exercises('Outdoor swap policies');
+    expect(swaps[0]['floorSwapPolicy'], 'StandingObliqueCrunches');
+    expect(swaps[1]['floorSwapPolicy'], 'keep');
+    final outdoor = FeatureExample.all
+        .firstWhere((e) => e.title == 'Outdoor swap policies')
+        .config!
+        .toJson();
+    expect(outdoor['forcedEnvironmentForTesting'], 'outdoor');
+    expect(outdoor['enableOutdoorFloorSwapSuggestion'], isTrue);
+
+    final rest = exercises('Heart-rate recovery rest')[1];
+    expect(rest['detector'], 'Rest');
+    expect(rest['measureHeartRateRecovery'], isTrue);
+    expect(
+      exercises('Visual feedback arrows').single['enableVisualFeedbacks'],
+      isTrue,
+    );
   });
 
   test('mobility flow sends a hold block and a rep block', () {

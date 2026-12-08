@@ -1,6 +1,6 @@
 # Choosing voices and section title vocals
 
-This guide covers `flutter_smkit_ui` 1.6.2 (iOS SMKitUI 2.7.3, Android 1.9.9).
+This guide covers `flutter_smkit_ui` 1.6.3 (iOS SMKitUI 2.7.6, Android 2.0.3).
 It explains how to pick the male or female voice, and how to make the SDK
 announce a section title such as "Classic Set 1" before an exercise.
 
@@ -85,7 +85,7 @@ final firstSquatSet = SMKitExercise(
 Matching ignores case, spaces, hyphens and accents, so `'Warm-Up'`,
 `'WARM UP'` and `'warmup'` all play the same recording.
 
-| Title | iOS 2.7.3 | Android 1.9.9 |
+| Title | iOS 2.7.6 | Android 2.0.3 |
 |---|---|---|
 | Warm Up, Bonus Warm Up, Workout, Main Set, Bonus Set | ✅ | ✅ |
 | Strength, Cardio, Core, Mobility, Upper Body, Lower Body | ✅ | ✅ |
@@ -106,7 +106,7 @@ can't be found, the SDK falls back to the standard recording for the title.
 ```dart
 const SMKitExerciseDisplayContext(
   sectionTitle: 'Classic Set 1',
-  // Android 1.9.9 has no standard Classic Set voice, so name it explicitly.
+  // Android 2.0.3 has no standard Classic Set voice, so name it explicitly.
   sectionTitleSoundKey: 'SectionTitleClassicSet1',
 );
 ```
@@ -168,8 +168,8 @@ SMKitExercise(
 
 ## Example: rounds in this demo
 
-**Rounds (warm-up + 2 rounds)** on the home screen builds a session the way the
-Jinni app builds its sessions. See `DemoPresets.rounds()` in
+**Rounds (warm-up + 2 rounds)** on the home screen builds a session of timed
+sets with targets, grouped into a warm-up and rounds. See `DemoPresets.rounds()` in
 [`lib/demo_presets.dart`](../lib/demo_presets.dart).
 
 | # | Exercise | Length | Target reps | Section title |
@@ -186,8 +186,8 @@ Jinni app builds its sessions. See `DemoPresets.rounds()` in
 
 - **Titles:** Warm Up, Round 1 and Round 2 are standard titles on both iOS and
   Android, so no `sectionTitleSoundKey` is needed.
-- **Warm-up:** each side bend is held for Jinni's default stretch hold, 20 s.
-- **Target reps** use Jinni's formula. Take the medium-level reps per minute
+- **Warm-up:** each side bend is a 20 s stretch hold.
+- **Target reps:** take the medium-level reps per minute
   (Squats 16, Push-ups 14), multiply by 80% in round 1 and 75% in round 2,
   round, and use at least 6.
 - **Hitting the target** is announced by the SDK

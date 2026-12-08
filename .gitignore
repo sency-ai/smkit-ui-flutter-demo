@@ -141,3 +141,6 @@ android/app/debug/app-debug.apk
 android/app/debug/output-metadata.json
 pubspec.lock
 pubspec.lock
+
+# Local plugin override for development; never commit.
+pubspec_overrides.yaml
