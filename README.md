@@ -335,29 +335,16 @@ await smkit.setConfig(
 );
 ```
 
-### Environment and Outdoor Swaps
+### Lighting Hints
 
-The SDK can classify the room as indoor or outdoor. Outdoors, it can suggest
-replacing exercises that need a chair, the floor or a wall.
+During body calibration the SDK can tell the user about backlight, glare or low
+light, each at most once per workout:
 
 ```dart
 await smkit.setConfig(
-  config: const SMKitConfig(
-    enableEnvironmentClassification: true,
-    enableOutdoorChairSwapSuggestion: true,
-    enableOutdoorFloorSwapSuggestion: true,
-    enableOutdoorWallSwapSuggestion: true,
-    enableLightingHints: true,
-    enablePlaceCoachLine: true, // leave null to follow classification
-    forcedEnvironmentForTesting: 'outdoor', // testing only; '' clears it
-  ),
+  config: const SMKitConfig(enableLightingHints: true),
 );
 ```
-
-Each exercise can say what an accepted swap does to it; see
-[Visual Feedback, Heart-Rate Recovery and Swap Policies](#visual-feedback-heart-rate-recovery-and-swap-policies).
-The summary reports the classification in `environment` and each answered
-suggestion in `suggestions`.
 
 ### Replay Integrity
 
@@ -445,18 +432,13 @@ SMKitExercise(
 );
 ```
 
-### Visual Feedback, Heart-Rate Recovery and Swap Policies
+### Visual Feedback and Heart-Rate Recovery
 
 ```dart
 SMKitExercise(
   detector: 'Crunches',
   totalSeconds: 30,
   enableVisualFeedbacks: true, // this exercise only
-  // On an accepted outdoor no-floor suggestion: the SDK's replacement
-  // (sdkDefault), no change (keep), or a detector you choose.
-  floorSwapPolicy: SMKitExerciseSwapPolicy.replace('StandingObliqueCrunches'),
-  chairSwapPolicy: SMKitExerciseSwapPolicy.keep,
-  wallSwapPolicy: SMKitExerciseSwapPolicy.sdkDefault,
 );
 
 // A rest that measures how far the heart rate drops.
@@ -537,7 +519,6 @@ The Feature Examples screen starts one-exercise workouts that show exercise opti
   ```
 
 - **Instruction-rep timing and pace**: squats with `instructionRepTiming`, `paceLimitEnabled: true` and `positionExitVocalsEnabled: false`.
-- **Outdoor swap policies**: forces the environment to outdoor and turns on the no-floor suggestion with an example-level `SMKitConfig`. Crunches use `floorSwapPolicy: SMKitExerciseSwapPolicy.replace('StandingObliqueCrunches')` and the Russian twist uses `SMKitExerciseSwapPolicy.keep`.
 - **Heart-rate recovery rest**: squats, a 60-second `Rest` with `measureHeartRateRecovery: true`, then squats. Turn on UI Settings › Simulate heart rate first.
 - **Visual feedback arrows**: squats with `enableVisualFeedbacks: true`; the summary lists each rep's form in `intervalInsights`.
 
@@ -564,7 +545,7 @@ Per exercise:
 
 Per workout or assessment: `totalScore`, `totalTime`, `heartRateSummary`
 (including `recoveryMeasurements` from rests with `measureHeartRateRecovery`),
-`suggestions` (each suggestion shown and how it ended) and `environment`.
+and `suggestions` (each suggestion shown and how it ended).
 
 ```dart
 onHandle: (status) {
@@ -726,7 +707,7 @@ The SDK Tools screen covers calls that do not start a workout:
 - iOS-only: `setExcludedFeedbacks`, `setVideo`, `getWorkoutCommandToken`, `performWorkoutCommand`, `includesHighlights`, `includesObjectDetectionFeedbacks`, `modelDownloadPolicy`, `enablePerExerciseBodyCalibration`, `showAllSkeletonKeypoints`, body-calibration object detection, object-detection feedbacks, rowing phone calibration, diagnostics, recovered `workoutSummary`, exercise `useWideAngleCamera`, watch companion, and accurate pose estimation controls. `adaptiveRomPercentage` in summaries is iOS only.
 - Android-only: `clearAdaptiveRomCache`, `updateFutureExerciseTargets`, `androidConfigString`, `poseModelChoice` during `configure`, and pause buttons `rest` / `switchExercise`.
 - iOS-focused: audio mixing and external audio control depend on the native iOS audio session behavior.
-- Cross-platform since 1.6.3: heart-rate rest, smart and recovery rest, heart-rate summaries, exercise-switch propagation, correction easing, visual feedbacks, environment classification and outdoor swaps, replay integrity, the Ocean theme, `intervalInsights`, `summaryBreakdown`, suggestions and `SMKitBodyCheck`.
+- Cross-platform since 1.6.3: heart-rate rest, smart and recovery rest, heart-rate summaries, exercise-switch propagation, correction easing, visual feedbacks, lighting hints, replay integrity, the Ocean theme, `intervalInsights`, `summaryBreakdown`, suggestions and `SMKitBodyCheck`.
 - Cross-platform: `pauseSdk`, `resumeSdk`, live progress, skip and restart, `getSupportedMovements`, `getExerciseType`, Mobility Flow, recovered sessions, phone calibration, session language, core pause buttons, instruction video config, skeleton styling, adaptive ROM, guidance mode, countdown audio, rep audio, stretch sets, phone movement prevention, variation mismatch feedback, button tutorial, and workout continuation.
 
 Having issues? [Contact us](mailto:support@sency.ai) and let us know what the problem is.

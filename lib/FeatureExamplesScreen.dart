@@ -222,42 +222,6 @@ class FeatureExample {
       ),
     ),
     FeatureExample(
-      title: 'Outdoor swap policies',
-      description:
-          'Forces the environment to outdoor and turns on the no-floor '
-          'suggestion. Accepting it swaps crunches for standing oblique '
-          'crunches (replace) and keeps the Russian twist (keep); without a '
-          'policy the SDK uses its own replacement. The summary lists the '
-          'suggestion and each switched exercise.',
-      config: const SMKitConfig(
-        enableEnvironmentClassification: true,
-        enableOutdoorFloorSwapSuggestion: true,
-        forcedEnvironmentForTesting: 'outdoor',
-      ),
-      build: () => SMKitWorkout(
-        id: 'outdoor-swap-policies',
-        name: 'Outdoor swaps',
-        exercises: [
-          SMKitExercise(
-            detector: 'Crunches',
-            prettyName: 'Crunches',
-            totalSeconds: 30,
-            uiElements: [SMKitUIElement.repsCounter, SMKitUIElement.timer],
-            floorSwapPolicy: SMKitExerciseSwapPolicy.replace(
-              'StandingObliqueCrunches',
-            ),
-          ),
-          SMKitExercise(
-            detector: 'SitupRussianTwist',
-            prettyName: 'Russian Twist',
-            totalSeconds: 30,
-            uiElements: [SMKitUIElement.repsCounter, SMKitUIElement.timer],
-            floorSwapPolicy: SMKitExerciseSwapPolicy.keep,
-          ),
-        ],
-      ),
-    ),
-    FeatureExample(
       title: 'Heart-rate recovery rest',
       description:
           'Squats, a 60-second rest that measures how far the heart rate '

@@ -3,7 +3,7 @@ import 'package:flutter_smkit_ui/flutter_smkit_ui.dart';
 
 /// Shows every field of an assessment or workout summary that the demo knows,
 /// including the 1.6.3 score breakdown, per-rep / per-second records,
-/// heart rate, suggestions and environment.
+/// heart rate and suggestions.
 class WorkoutResultScreen extends StatelessWidget {
   final Object workoutResult;
 
@@ -22,7 +22,6 @@ class WorkoutResultScreen extends StatelessWidget {
     final heartRate =
         assessment?.heartRateSummary ?? workout?.heartRateSummary;
     final suggestions = assessment?.suggestions ?? workout?.suggestions;
-    final environment = assessment?.environment ?? workout?.environment;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Workout Result')),
@@ -32,7 +31,6 @@ class WorkoutResultScreen extends StatelessWidget {
           if (sessionId != null) Text('Session: $sessionId'),
           if (totalScore != null) Text('Session score: $totalScore'),
           if (totalTime != null) Text('Total time: ${_seconds(totalTime)}'),
-          if (environment != null) _environment(environment),
           if (heartRate != null) _heartRateCard('Session heart rate', heartRate),
           if (suggestions != null && suggestions.isNotEmpty)
             _suggestions(suggestions),
@@ -50,16 +48,6 @@ class WorkoutResultScreen extends StatelessWidget {
     padding: const EdgeInsets.only(top: 8, bottom: 2),
     child: Text(text, style: const TextStyle(fontWeight: FontWeight.bold)),
   );
-
-  Widget _environment(SMKitWorkoutEnvironmentSummary environment) {
-    final confidence = environment.confidence;
-    return Text(
-      'Environment: ${environment.environment}'
-      '${confidence == null ? '' : ' (${(confidence * 100).round()}% confident)'}'
-      '${environment.isForcedForTesting ? ', forced for testing' : ''}'
-      '${environment.changes.length > 1 ? ', changed ${environment.changes.length - 1}×' : ''}',
-    );
-  }
 
   Widget _heartRateCard(String title, SMKitHeartRateSummary summary) {
     final zones = summary.zoneMs;

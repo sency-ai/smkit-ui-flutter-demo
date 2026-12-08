@@ -463,56 +463,11 @@ class _UISettingsScreenState extends State<UISettingsScreen> {
               settings.enableVisualFeedbacks,
               (value) => _changed(() => settings.enableVisualFeedbacks = value),
             ),
-            _section('Environment (Indoor / Outdoor)'),
-            _note(
-              'The workout summary reports the classified environment. '
-              'Swap suggestions offer chair-, floor- or wall-free versions '
-              'when the user is outdoors.',
-            ),
-            _switchTile(
-              'Classify indoor / outdoor',
-              settings.enableEnvironmentClassification,
-              (value) => _changed(
-                () => settings.enableEnvironmentClassification = value,
-              ),
-            ),
-            _switchTile(
-              'Outdoor: suggest no-chair versions',
-              settings.enableOutdoorChairSwapSuggestion,
-              (value) => _changed(
-                () => settings.enableOutdoorChairSwapSuggestion = value,
-              ),
-            ),
-            _switchTile(
-              'Outdoor: suggest standing versions',
-              settings.enableOutdoorFloorSwapSuggestion,
-              (value) => _changed(
-                () => settings.enableOutdoorFloorSwapSuggestion = value,
-              ),
-            ),
-            _switchTile(
-              'Outdoor: suggest no-wall versions',
-              settings.enableOutdoorWallSwapSuggestion,
-              (value) => _changed(
-                () => settings.enableOutdoorWallSwapSuggestion = value,
-              ),
-            ),
+            _section('Calibration'),
             _switchTile(
               'Lighting hints',
               settings.enableLightingHints,
               (value) => _changed(() => settings.enableLightingHints = value),
-            ),
-            _dropdownTile<DemoPlaceCoachLine>(
-              'Place coach line',
-              settings.placeCoachLine,
-              DemoPlaceCoachLine.values,
-              (value) => _changed(() => settings.placeCoachLine = value),
-            ),
-            _dropdownTile<DemoForcedEnvironment>(
-              'Force environment (testing)',
-              settings.forcedEnvironment,
-              DemoForcedEnvironment.values,
-              (value) => _changed(() => settings.forcedEnvironment = value),
             ),
             _section('Replay Integrity'),
             _note('Flags a camera filming a screen that plays a workout video.'),

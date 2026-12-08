@@ -25,16 +25,6 @@ void main() {
                 as List)
             .cast<Map<String, dynamic>>();
 
-    final swaps = exercises('Outdoor swap policies');
-    expect(swaps[0]['floorSwapPolicy'], 'StandingObliqueCrunches');
-    expect(swaps[1]['floorSwapPolicy'], 'keep');
-    final outdoor = FeatureExample.all
-        .firstWhere((e) => e.title == 'Outdoor swap policies')
-        .config!
-        .toJson();
-    expect(outdoor['forcedEnvironmentForTesting'], 'outdoor');
-    expect(outdoor['enableOutdoorFloorSwapSuggestion'], isTrue);
-
     final rest = exercises('Heart-rate recovery rest')[1];
     expect(rest['detector'], 'Rest');
     expect(rest['measureHeartRateRecovery'], isTrue);

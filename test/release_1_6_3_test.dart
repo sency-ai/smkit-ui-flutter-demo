@@ -13,9 +13,6 @@ void main() {
       ..heartRateProfileAge = 40
       ..propagateExerciseSwitches = true
       ..enableVisualFeedbacks = true
-      ..enableOutdoorChairSwapSuggestion = true
-      ..placeCoachLine = DemoPlaceCoachLine.off
-      ..forcedEnvironment = DemoForcedEnvironment.outdoor
       ..enableReplayIntegrity = true
       ..colorTheme = SMKitColorTheme.ocean;
     final json = settings.smkitConfig.toJson();
@@ -23,16 +20,10 @@ void main() {
     expect(json['heartRateProfile'], {'age': 40});
     expect(json['propagateExerciseSwitches'], isTrue);
     expect(json['enableVisualFeedbacks'], isTrue);
-    expect(json['enableOutdoorChairSwapSuggestion'], isTrue);
-    expect(json['enablePlaceCoachLine'], isFalse);
-    expect(json['forcedEnvironmentForTesting'], 'outdoor');
     expect(json['enableReplayIntegrity'], isTrue);
     expect(json['colorTheme'], 'ocean');
     expect(settings.colorTheme.hexColor, '#7FD8F5');
 
-    final defaults = DemoSettings().smkitConfig.toJson();
-    expect(defaults.containsKey('enablePlaceCoachLine'), isFalse);
-    expect(defaults['forcedEnvironmentForTesting'], '');
   });
 
   test('simulated heart rate climbs and falls within a realistic range', () {
@@ -72,9 +63,8 @@ void main() {
     final summary = SMCustomWorkoutData.fromJson({
       'sessionId': 's1',
       'totalScore': 81,
-      'environment': {'environment': 'outdoor', 'confidence': 0.9},
       'suggestions': [
-        {'type': 'no_floor_outdoor', 'outcome': 'accepted', 'selected_option': 'switch'},
+        {'type': 'exercise_switch', 'outcome': 'accepted', 'selected_option': 'switch'},
       ],
       'heartRateSummary': {'minBpm': 95, 'maxBpm': 160, 'averageBpm': 128.0, 'coveredMs': 60000, 'unknownMs': 0},
       'exercises': [
@@ -82,7 +72,7 @@ void main() {
           'summaryTitle': 'Squats',
           'switchedToDetector': 'StandingObliqueCrunches',
           'originalDetector': 'Crunches',
-          'modificationSource': 'environment_suggestion',
+          'modificationSource': 'pause_suggestion',
           'heartRateAvg': 130,
           'summaryBreakdown': {
             'performance': {'performance_score': 80, 'type': 'reps', 'performed_reps': 8, 'target_reps': 10},
@@ -98,8 +88,7 @@ void main() {
       MaterialApp(home: WorkoutResultScreen(workoutResult: summary)),
     );
     expect(find.text('Session score: 81'), findsOneWidget);
-    expect(find.textContaining('Environment: outdoor (90% confident)'), findsOneWidget);
-    expect(find.textContaining('no_floor_outdoor: accepted (switch)'), findsOneWidget);
+    expect(find.textContaining('exercise_switch: accepted (switch)'), findsOneWidget);
     expect(find.textContaining('Min / avg / max: 95 / 128 / 160 bpm'), findsOneWidget);
     expect(find.textContaining('Switched: Crunches → StandingObliqueCrunches'), findsOneWidget);
     expect(find.textContaining('Performance 80: reps 8 of 10'), findsOneWidget);
