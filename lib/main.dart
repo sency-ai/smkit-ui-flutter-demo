@@ -13,6 +13,7 @@ import 'demo_settings.dart';
 import 'adaptive_rom_store.dart';
 import 'demo_event_log.dart';
 import 'BodyCheckScreen.dart';
+import 'ScoredBodyCheckScreen.dart';
 import 'MovementAssessmentScreen.dart';
 import 'body_check.dart';
 import 'FeatureExamplesScreen.dart';
@@ -596,6 +597,23 @@ class _MyAppState extends State<MyApp> {
                                     );
                                   },
                                   child: const Text('Body Check'),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    _navigatorKey.currentState?.push(
+                                      MaterialPageRoute(
+                                        builder: (_) => ScoredBodyCheckScreen(
+                                          plugin: _smkitUiFlutterPlugin,
+                                          settings: _settings,
+                                          onHandle: (status) => _handleStatus(
+                                            status,
+                                            showResult: false,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text('Body check (7 moves, own summary)'),
                                 ),
                                 ElevatedButton(
                                   onPressed: () {

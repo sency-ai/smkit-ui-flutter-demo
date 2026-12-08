@@ -97,10 +97,10 @@ class DemoPresets {
     ],
   );
 
-  /// Jinni's classic-set work length, in seconds.
+  /// The work length of a classic set, in seconds.
   static const roundSetSeconds = 60;
 
-  /// Jinni's default stretch hold, used for each side bend in the warm-up.
+  /// The stretch hold used for each side bend in the warm-up.
   static const warmupHoldSeconds = 20;
 
   /// Every exercise in the rounds session speaks the rep count every 5 reps.
@@ -114,7 +114,7 @@ class DemoPresets {
   /// every time; the SDK picks a random praise after the intro either way.
   static const restIntros = ['Restintro', 'RestGuidanceintro'];
 
-  /// Jinni's classic-set targets from a medium-level reps-per-60 s rate:
+  /// Classic-set targets from a medium-level reps-per-60 s rate:
   /// 80% for the first set and 75% for the second, rounded, never below 6.
   static List<int> classicSetTargets(double repsPer60) => [0.80, 0.75]
       .map((fraction) => (repsPer60 * fraction).round().clamp(6, 1 << 30))
@@ -182,7 +182,7 @@ class DemoPresets {
           playsTitleSound: true,
         );
 
-  /// A timed side bend, built like Jinni's warm-up stretches.
+  /// A timed side bend for the warm-up.
   static SMKitExercise _warmupHold(
     String detector,
     String name, {
@@ -209,7 +209,7 @@ class DemoPresets {
     );
   }
 
-  /// One timed set with a target, the way Jinni sets it: the timer stays
+  /// One timed set with a target: the timer stays
   /// time-based and the SDK speaks when the target is reached.
   static SMKitExercise _roundSet(
     String detector,
@@ -238,7 +238,7 @@ class DemoPresets {
     displayContext: _title(sectionTitle),
   );
 
-  /// A rest station, built like Jinni's rest template, with a chosen intro.
+  /// A rest station with a chosen intro.
   static SMKitExercise _rest(int seconds, {required String intro}) =>
       SMKitExercise(
         detector: 'Rest',

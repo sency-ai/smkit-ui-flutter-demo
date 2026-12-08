@@ -168,8 +168,8 @@ SMKitExercise(
 
 ## Example: rounds in this demo
 
-**Rounds (warm-up + 2 rounds)** on the home screen builds a session the way the
-Jinni app builds its sessions. See `DemoPresets.rounds()` in
+**Rounds (warm-up + 2 rounds)** on the home screen builds a session of timed
+sets with targets, grouped into a warm-up and rounds. See `DemoPresets.rounds()` in
 [`lib/demo_presets.dart`](../lib/demo_presets.dart).
 
 | # | Exercise | Length | Target reps | Section title |
@@ -186,8 +186,8 @@ Jinni app builds its sessions. See `DemoPresets.rounds()` in
 
 - **Titles:** Warm Up, Round 1 and Round 2 are standard titles on both iOS and
   Android, so no `sectionTitleSoundKey` is needed.
-- **Warm-up:** each side bend is held for Jinni's default stretch hold, 20 s.
-- **Target reps** use Jinni's formula. Take the medium-level reps per minute
+- **Warm-up:** each side bend is a 20 s stretch hold.
+- **Target reps:** take the medium-level reps per minute
   (Squats 16, Push-ups 14), multiply by 80% in round 1 and 75% in round 2,
   round, and use at least 6.
 - **Hitting the target** is announced by the SDK
