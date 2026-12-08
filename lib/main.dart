@@ -12,6 +12,9 @@ import 'WorkoutBuilderScreen.dart';
 import 'demo_settings.dart';
 import 'adaptive_rom_store.dart';
 import 'demo_event_log.dart';
+import 'BodyCheckScreen.dart';
+import 'MovementAssessmentScreen.dart';
+import 'body_check.dart';
 import 'FeatureExamplesScreen.dart';
 import 'live_controls.dart';
 import 'SdkToolsScreen.dart';
@@ -110,7 +113,8 @@ class _MyAppState extends State<MyApp> {
   }
 
   /// Shared result handling for all flows (assessment, workout, WFP).
-  void _handleStatus(SMKitStatus status) {
+  /// [showResult] false leaves the summary to the calling screen.
+  void _handleStatus(SMKitStatus status, {bool showResult = true}) {
     DemoEventLog.instance.addStatus(status);
     if (status.operation == SMKitOperation.exerciseWillStart) {
       final data = status.data;
@@ -122,7 +126,7 @@ class _MyAppState extends State<MyApp> {
       _liveControls.cancel();
       _restoreThemeAfterPreset();
       unawaited(_saveAdaptiveRom(status.data));
-      if (status.data != null) {
+      if (status.data != null && showResult) {
         workoutResultNotifier.value = status.data;
       }
     } else if (status.operation ==
@@ -574,6 +578,41 @@ class _MyAppState extends State<MyApp> {
                                     );
                                   },
                                   child: const Text('Feature Examples'),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    _navigatorKey.currentState?.push(
+                                      MaterialPageRoute(
+                                        builder: (_) => BodyCheckScreen(
+                                          check: demoBodyCheck,
+                                          plugin: _smkitUiFlutterPlugin,
+                                          settings: _settings,
+                                          onHandle: (status) => _handleStatus(
+                                            status,
+                                            showResult: false,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text('Body Check'),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    _navigatorKey.currentState?.push(
+                                      MaterialPageRoute(
+                                        builder: (_) => MovementAssessmentScreen(
+                                          plugin: _smkitUiFlutterPlugin,
+                                          settings: _settings,
+                                          onHandle: (status) => _handleStatus(
+                                            status,
+                                            showResult: false,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text('Movement Assessment'),
                                 ),
                                 OutlinedButton.icon(
                                   icon: const Icon(Icons.build_outlined),

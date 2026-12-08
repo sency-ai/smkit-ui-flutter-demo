@@ -45,9 +45,39 @@ class LiveControlRunner {
   final DemoSettings _settings;
   final DemoEventLog _log = DemoEventLog.instance;
   Timer? _timer;
+  Timer? _heartRateTimer;
+  DateTime? _heartRateStart;
   final Set<String> _restartedSessions = {};
 
+  /// Simulated wearable: climbs from about 95 to 165 bpm and back every
+  /// 2 minutes, so heart-rate rest, recovery and summaries have data.
+  static int simulatedBpm(Duration elapsed) {
+    final phase = (elapsed.inMilliseconds % 120000) / 120000;
+    final wave = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
+    return (95 + 70 * wave).round();
+  }
+
+  void _startHeartRateFeed() {
+    if (!_settings.simulateHeartRate || _heartRateTimer != null) return;
+    _heartRateStart = DateTime.now();
+    unawaited(_plugin.setLiveHeartRateDisplayEnabled(true));
+    _log.add('Simulated heart rate started');
+    _heartRateTimer = Timer.periodic(const Duration(seconds: 2), (_) {
+      final bpm = simulatedBpm(DateTime.now().difference(_heartRateStart!));
+      unawaited(_plugin.updateLiveHeartRate(bpm).catchError((_) {}));
+    });
+  }
+
+  void _stopHeartRateFeed() {
+    if (_heartRateTimer == null) return;
+    _heartRateTimer!.cancel();
+    _heartRateTimer = null;
+    unawaited(_plugin.clearLiveHeartRate().catchError((_) {}));
+    _log.add('Simulated heart rate stopped');
+  }
+
   void onExerciseWillStart(SMKitExerciseStartData data) {
+    _startHeartRateFeed();
     _timer?.cancel();
     final selected = _settings.liveControlAction;
     if (selected == LiveControlAction.none || !selected.isAvailable) return;
@@ -61,9 +91,11 @@ class LiveControlRunner {
     });
   }
 
+  /// Called when a session ends.
   void cancel() {
     _timer?.cancel();
     _timer = null;
+    _stopHeartRateFeed();
   }
 
   Future<void> _run(

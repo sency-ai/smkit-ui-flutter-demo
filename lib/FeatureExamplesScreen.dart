@@ -14,10 +14,14 @@ class FeatureExample {
   final String description;
   final SMKitWorkout Function() build;
 
+  /// Applied after the UI Settings, for examples that need SDK-wide options.
+  final SMKitConfig? config;
+
   const FeatureExample({
     required this.title,
     required this.description,
     required this.build,
+    this.config,
   });
 
   static final List<FeatureExample> all = [
@@ -217,6 +221,96 @@ class FeatureExample {
         ],
       ),
     ),
+    FeatureExample(
+      title: 'Outdoor swap policies',
+      description:
+          'Forces the environment to outdoor and turns on the no-floor '
+          'suggestion. Accepting it swaps crunches for standing oblique '
+          'crunches (replace) and keeps the Russian twist (keep); without a '
+          'policy the SDK uses its own replacement. The summary lists the '
+          'suggestion and each switched exercise.',
+      config: const SMKitConfig(
+        enableEnvironmentClassification: true,
+        enableOutdoorFloorSwapSuggestion: true,
+        forcedEnvironmentForTesting: 'outdoor',
+      ),
+      build: () => SMKitWorkout(
+        id: 'outdoor-swap-policies',
+        name: 'Outdoor swaps',
+        exercises: [
+          SMKitExercise(
+            detector: 'Crunches',
+            prettyName: 'Crunches',
+            totalSeconds: 30,
+            uiElements: [SMKitUIElement.repsCounter, SMKitUIElement.timer],
+            floorSwapPolicy: SMKitExerciseSwapPolicy.replace(
+              'StandingObliqueCrunches',
+            ),
+          ),
+          SMKitExercise(
+            detector: 'SitupRussianTwist',
+            prettyName: 'Russian Twist',
+            totalSeconds: 30,
+            uiElements: [SMKitUIElement.repsCounter, SMKitUIElement.timer],
+            floorSwapPolicy: SMKitExerciseSwapPolicy.keep,
+          ),
+        ],
+      ),
+    ),
+    FeatureExample(
+      title: 'Heart-rate recovery rest',
+      description:
+          'Squats, a 60-second rest that measures how far the heart rate '
+          'drops, then squats again. Turn on UI Settings › Simulate heart '
+          'rate; the summary shows the recovery and time in each zone.',
+      build: () => SMKitWorkout(
+        id: 'heart-rate-recovery',
+        name: 'Heart-rate recovery',
+        exercises: [
+          SMKitExercise(
+            detector: 'SquatRegular',
+            prettyName: 'Squats',
+            totalSeconds: 30,
+            uiElements: [SMKitUIElement.repsCounter, SMKitUIElement.timer],
+          ),
+          SMKitExercise(
+            detector: 'Rest',
+            prettyName: 'Rest',
+            totalSeconds: 60,
+            uiElements: [SMKitUIElement.timer],
+            measureHeartRateRecovery: true,
+          ),
+          SMKitExercise(
+            detector: 'SquatRegular',
+            prettyName: 'Squats',
+            totalSeconds: 30,
+            uiElements: [SMKitUIElement.repsCounter, SMKitUIElement.timer],
+          ),
+        ],
+      ),
+    ),
+    FeatureExample(
+      title: 'Visual feedback arrows',
+      description:
+          'Squats with enableVisualFeedbacks, so corrections also show as '
+          'arrows on the skeleton. The summary lists each rep with its form '
+          'in intervalInsights.',
+      build: () => SMKitWorkout(
+        id: 'visual-feedbacks',
+        name: 'Visual feedback',
+        exercises: [
+          SMKitExercise(
+            detector: 'SquatRegular',
+            prettyName: 'Squats',
+            totalSeconds: 45,
+            targetReps: 10,
+            videoInstruction: 'SquatRegular',
+            uiElements: [SMKitUIElement.repsCounter, SMKitUIElement.timer],
+            enableVisualFeedbacks: true,
+          ),
+        ],
+      ),
+    ),
   ];
 }
 
@@ -263,6 +357,9 @@ class _FeatureExamplesScreenState extends State<FeatureExamplesScreen> {
   Future<void> _start(FeatureExample example) async {
     try {
       await widget.settings.applyTo(widget.plugin);
+      if (example.config case final config?) {
+        await widget.plugin.setConfig(config: config);
+      }
       await widget.plugin.startCustomizedWorkout(
         workout: example.build(),
         modifications: widget.settings.modifications,

@@ -393,6 +393,148 @@ class _UISettingsScreenState extends State<UISettingsScreen> {
               DemoCounterPreference.values,
               (value) => _changed(() => settings.counterPreference = value),
             ),
+            _section('Heart Rate'),
+            _note(
+              'The SDK needs live samples, which a host app sends with '
+              'updateLiveHeartRate. The demo can simulate a wearable.',
+            ),
+            _switchTile(
+              'Simulate heart rate during sessions',
+              settings.simulateHeartRate,
+              (value) => _changed(
+                () => settings.simulateHeartRate = value,
+                apply: false,
+              ),
+            ),
+            _switchTile(
+              'Smart heart-rate rest (sustained high zone)',
+              settings.enableSmartHeartRateRest,
+              (value) =>
+                  _changed(() => settings.enableSmartHeartRateRest = value),
+            ),
+            _switchTile(
+              'End rest once heart rate recovers',
+              settings.enableHeartRateRecoveryRest,
+              (value) =>
+                  _changed(() => settings.enableHeartRateRecoveryRest = value),
+            ),
+            _stepperTile(
+              'Profile age (0 = unset)',
+              settings.heartRateProfileAge,
+              0,
+              110,
+              1,
+              '',
+              (value) => _changed(() => settings.heartRateProfileAge = value),
+            ),
+            _stepperTile(
+              'Profile resting rate (0 = unset)',
+              settings.heartRateProfileRestingBpm,
+              0,
+              120,
+              5,
+              'bpm',
+              (value) => _changed(
+                () => settings.heartRateProfileRestingBpm = value,
+              ),
+            ),
+            _section('Exercise Switches and Coaching'),
+            _switchTile(
+              "Apply a user's switch to later sets",
+              settings.propagateExerciseSwitches,
+              (value) =>
+                  _changed(() => settings.propagateExerciseSwitches = value),
+            ),
+            _switchTile(
+              "Apply the host's switch to later sets",
+              settings.propagateHostExerciseSwitches,
+              (value) => _changed(
+                () => settings.propagateHostExerciseSwitches = value,
+              ),
+            ),
+            _switchTile(
+              'Ease repeated corrections',
+              settings.adaptiveCorrectionEasing,
+              (value) =>
+                  _changed(() => settings.adaptiveCorrectionEasing = value),
+            ),
+            _switchTile(
+              'Visual feedback arrows on the skeleton',
+              settings.enableVisualFeedbacks,
+              (value) => _changed(() => settings.enableVisualFeedbacks = value),
+            ),
+            _section('Environment (Indoor / Outdoor)'),
+            _note(
+              'The workout summary reports the classified environment. '
+              'Swap suggestions offer chair-, floor- or wall-free versions '
+              'when the user is outdoors.',
+            ),
+            _switchTile(
+              'Classify indoor / outdoor',
+              settings.enableEnvironmentClassification,
+              (value) => _changed(
+                () => settings.enableEnvironmentClassification = value,
+              ),
+            ),
+            _switchTile(
+              'Outdoor: suggest no-chair versions',
+              settings.enableOutdoorChairSwapSuggestion,
+              (value) => _changed(
+                () => settings.enableOutdoorChairSwapSuggestion = value,
+              ),
+            ),
+            _switchTile(
+              'Outdoor: suggest standing versions',
+              settings.enableOutdoorFloorSwapSuggestion,
+              (value) => _changed(
+                () => settings.enableOutdoorFloorSwapSuggestion = value,
+              ),
+            ),
+            _switchTile(
+              'Outdoor: suggest no-wall versions',
+              settings.enableOutdoorWallSwapSuggestion,
+              (value) => _changed(
+                () => settings.enableOutdoorWallSwapSuggestion = value,
+              ),
+            ),
+            _switchTile(
+              'Lighting hints',
+              settings.enableLightingHints,
+              (value) => _changed(() => settings.enableLightingHints = value),
+            ),
+            _dropdownTile<DemoPlaceCoachLine>(
+              'Place coach line',
+              settings.placeCoachLine,
+              DemoPlaceCoachLine.values,
+              (value) => _changed(() => settings.placeCoachLine = value),
+            ),
+            _dropdownTile<DemoForcedEnvironment>(
+              'Force environment (testing)',
+              settings.forcedEnvironment,
+              DemoForcedEnvironment.values,
+              (value) => _changed(() => settings.forcedEnvironment = value),
+            ),
+            _section('Replay Integrity'),
+            _note('Flags a camera filming a screen that plays a workout video.'),
+            _switchTile(
+              'Detect screen replay',
+              settings.enableReplayIntegrity,
+              (value) => _changed(() => settings.enableReplayIntegrity = value),
+            ),
+            _switchTile(
+              'Stop counting while flagged',
+              settings.replayIntegrityBlocksCounting,
+              (value) => _changed(
+                () => settings.replayIntegrityBlocksCounting = value,
+              ),
+            ),
+            _switchTile(
+              'Raise-your-hand challenges',
+              settings.replayIntegrityChallengesEnabled,
+              (value) => _changed(
+                () => settings.replayIntegrityChallengesEnabled = value,
+              ),
+            ),
             _section('Instruction Video'),
             _dropdownTile<DemoInstructionVideoMode>(
               'Display mode',
@@ -620,6 +762,13 @@ class _UISettingsScreenState extends State<UISettingsScreen> {
         title,
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
       ),
+    );
+  }
+
+  Widget _note(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Text(text, style: Theme.of(context).textTheme.bodySmall),
     );
   }
 

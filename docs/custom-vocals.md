@@ -1,6 +1,6 @@
 # Choosing voices and section title vocals
 
-This guide covers `flutter_smkit_ui` 1.6.2 (iOS SMKitUI 2.7.3, Android 1.9.9).
+This guide covers `flutter_smkit_ui` 1.6.3 (iOS SMKitUI 2.7.6, Android 2.0.3).
 It explains how to pick the male or female voice, and how to make the SDK
 announce a section title such as "Classic Set 1" before an exercise.
 
@@ -85,7 +85,7 @@ final firstSquatSet = SMKitExercise(
 Matching ignores case, spaces, hyphens and accents, so `'Warm-Up'`,
 `'WARM UP'` and `'warmup'` all play the same recording.
 
-| Title | iOS 2.7.3 | Android 1.9.9 |
+| Title | iOS 2.7.6 | Android 2.0.3 |
 |---|---|---|
 | Warm Up, Bonus Warm Up, Workout, Main Set, Bonus Set | ✅ | ✅ |
 | Strength, Cardio, Core, Mobility, Upper Body, Lower Body | ✅ | ✅ |
@@ -106,7 +106,7 @@ can't be found, the SDK falls back to the standard recording for the title.
 ```dart
 const SMKitExerciseDisplayContext(
   sectionTitle: 'Classic Set 1',
-  // Android 1.9.9 has no standard Classic Set voice, so name it explicitly.
+  // Android 2.0.3 has no standard Classic Set voice, so name it explicitly.
   sectionTitleSoundKey: 'SectionTitleClassicSet1',
 );
 ```
