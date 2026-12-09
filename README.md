@@ -1,10 +1,10 @@
 # [smkit-ui-flutter-demo](https://github.com/sency-ai/smkit-sdk)
 
-This demo uses the `flutter_smkit_ui` `1.6.3` release.
+This demo uses the `flutter_smkit_ui` `1.6.4` release.
 
 Native versions used by the Flutter SDK:
 - iOS: `SMKitUI` / `SMKit` `2.7.6` (iOS 16+)
-- Android: `com.sency.smkitui:smkitui` / `com.sency.smkit:smkit` / `com.sency.smbase.nativeclient:smbase-native-client` `2.0.3` (Android 7.0 / API 24+)
+- Android: `com.sency.smkitui:smkitui` / `com.sency.smkit:smkit` / `com.sency.smbase.nativeclient:smbase-native-client` `2.0.4` (Android 7.0 / API 24+)
 
 The app mirrors the native iOS demo structure with a Settings screen, a Build Workout flow, assessment examples, custom assessment examples, workout-from-program examples, feature examples, a Body check, SDK tools, live workout controls and an event log.
 
@@ -33,7 +33,7 @@ Add the Flutter package to your app:
 
 ```yaml
 dependencies:
-  flutter_smkit_ui: 1.6.3
+  flutter_smkit_ui: 1.6.4
 ```
 
 Run:
@@ -53,7 +53,7 @@ Enter your auth key in the app or set `API_PUBLIC_KEY` in `.env`. The `.env` fil
 
 The native setup must include camera permissions and the platform-specific dependency setup described in those guides.
 
-The demo resolves Flutter 1.6.3 from pub.dev, Android 2.0.3 from the Sency artifact repository, and iOS 2.7.6 through CocoaPods.
+The demo resolves Flutter 1.6.4 from pub.dev, Android 2.0.4 from the Sency artifact repository, and iOS 2.7.6 through CocoaPods.
 
 ## Configure
 
@@ -87,7 +87,7 @@ await smkit.configure(
 In the app, `CUSTOMER_CODE` can be supplied in `.env`. UI Settings includes
 configure-time voice choices, coaching frequency, diagnostics, and model preload
 controls. The result screen shows exercise timing, position-rep data, assessment
-insights and the 1.6.3 summary data (see [Results and Summaries](#results-and-summaries))
+insights (iOS only from 1.6.4) and the 1.6.3 summary data (see [Results and Summaries](#results-and-summaries))
 when the native SDK returns them. The guidance picker intentionally keeps
 its existing detector catalog for this release.
 

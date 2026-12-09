@@ -54,8 +54,11 @@ class _ScoredBodyCheckScreenState extends State<ScoredBodyCheckScreen> {
     widget.onHandle(status);
     final data = status.data;
     if (data is! SMCustomWorkoutData) return;
-    final report = scoredBodyCheckReport(data);
+    // This screen started the workout, so the summary is the Body check's even when the
+    // user left before the first move was recorded.
+    final report = scoredBodyCheckReport(data, allowEmpty: true);
     DemoEventLog.instance.add('Scored Body check result', {
+      'exercises': data.exercises?.length ?? 0,
       'bodyScore': report?.bodyScore,
       'movesPerformed': report?.movesPerformed,
     });

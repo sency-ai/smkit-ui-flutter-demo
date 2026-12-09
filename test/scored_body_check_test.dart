@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smkit_ui/flutter_smkit_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,7 +50,7 @@ ScoredBodyCheckReport report([Map<String, dynamic>? json]) =>
 
 void main() {
   test('runs six holds and high knees as a floor workout', () {
-    final rows = scoredBodyCheckWorkout().exercises.map((e) => [
+    final rows = scoredBodyCheckWorkout(withScoringParams: true).exercises.map((e) => [
           e.detector, e.totalSeconds, e.phonePosition, e.scoringParams?.type, e.scoringParams?.scoreFactor,
           e.scoringParams?.targetTime, e.scoringParams?.targetReps, e.scoringParams?.targetRom,
           e.shortIntro, e.exerciseIntro,
@@ -66,6 +67,17 @@ void main() {
     ]);
     final exercises = scoredBodyCheckWorkout().exercises;
     expect(exercises.every((e) => e.adaptiveRomFeedbackEnabled == false && e.enableGuidanceModeSuggestion == false), isTrue);
+  });
+
+  test('sends scoring params on iOS only, since Android rejects them in a workout', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    final android = scoredBodyCheckWorkout().exercises;
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    final ios = scoredBodyCheckWorkout().exercises;
+    debugDefaultTargetPlatformOverride = null;
+    expect(android.every((e) => e.scoringParams == null), isTrue);
+    expect(ios.every((e) => e.scoringParams != null), isTrue);
+    expect(android.map((e) => e.detector), ios.map((e) => e.detector));
   });
 
   test('moves are scored by hold, side-bend and speed rules', () {
@@ -132,6 +144,16 @@ void main() {
     expect(r.movesPerformed, 5);
     final cardio = r.categories.firstWhere((c) => c.category == 'Cardio');
     expect([cardio.measured, cardio.isGoal], [false, false]);
+  });
+
+  test('a run that ended before any move still gets a report', () {
+    final empty = SMCustomWorkoutData.fromJson({'exercises': []});
+    expect(scoredBodyCheckReport(empty), isNull);
+    final report = scoredBodyCheckReport(empty, allowEmpty: true)!;
+    expect(report.movesPerformed, 0);
+    expect(report.bodyScore, 0);
+    expect(report.moves.every((m) => !m.performed && m.headline == '—'), isTrue);
+    expect(report.headline, 'No moves were tracked. Try the Body check again.');
   });
 
   test('other summaries are not scored Body checks', () {

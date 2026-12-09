@@ -103,10 +103,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_smkit_ui
-      sha256: "5a4f139284655fae13498d81b8042d46bbdb186e74286383feda3ba5632e5806"
+      sha256: f93837981e13d9ca87b3a30b30b18f496b2cfbe596b08c5619c564fbc03c8051
       url: "https://pub.dev"
     source: hosted
-    version: "1.6.3"
+    version: "1.6.4"
   flutter_test:
     dependency: "direct dev"
     description: flutter

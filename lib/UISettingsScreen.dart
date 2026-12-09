@@ -348,7 +348,7 @@ class _UISettingsScreenState extends State<UISettingsScreen> {
                   _changed(() => settings.exerciseSummaryTimingMetrics = value),
             ),
             _switchTile(
-              'Download assessment insights (reconfigure)',
+              'Download assessment insights (iOS only, reconfigure)',
               settings.includeAssessmentInsights,
               (value) =>
                   _changed(() => settings.includeAssessmentInsights = value),

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_smkit_ui/flutter_smkit_ui.dart';
 
 /// How a move of the scored Body check is scored.
@@ -101,7 +102,13 @@ const highKneesFullSpeedReps = 20;
 /// The scored Body check as a regular workout (`startCustomizedWorkout`), so no user-data
 /// (age/gender) screen is shown. The phone is on the floor, adaptive ROM and guidance
 /// suggestions are off, and the second side of a Right→Left pair gets the short intro.
-SMKitWorkout scoredBodyCheckWorkout() {
+///
+/// The Android SDK rejects a workout whose exercises carry scoring params ("Customized
+/// Workout can't have scoring params"), so by default they are sent on iOS only. Without
+/// them the report scores each move from the measurements in the summary: time in
+/// position, peak ROM, the per-second record and reps.
+SMKitWorkout scoredBodyCheckWorkout({bool? withScoringParams}) {
+  final scored = withScoringParams ?? defaultTargetPlatform != TargetPlatform.android;
   final exercises = <SMKitExercise>[];
   for (var i = 0; i < scoredBodyCheckMoves.length; i++) {
     final move = scoredBodyCheckMoves[i];
@@ -122,7 +129,7 @@ SMKitWorkout scoredBodyCheckWorkout() {
       enableGuidanceModeSuggestion: false,
       guidanceMode: move.scoring == ScoredMoveScoring.speed ? false : null,
       side: move.side,
-      scoringParams: move.params(),
+      scoringParams: scored ? move.params() : null,
     ));
   }
   return SMKitWorkout(id: 'demo-scored-body-check', name: 'Body check', exercises: exercises);
@@ -431,12 +438,14 @@ double? _average(Iterable<num> values) =>
     values.isEmpty ? null : values.reduce((a, b) => a + b) / values.length;
 
 /// Builds the report from the SDK summary, or null when it is not a scored Body check.
-ScoredBodyCheckReport? scoredBodyCheckReport(SMCustomWorkoutData summary) {
+/// Pass [allowEmpty] when the summary is known to come from the Body check: a run that
+/// ended before any move was recorded then reports every move as not performed.
+ScoredBodyCheckReport? scoredBodyCheckReport(SMCustomWorkoutData summary, {bool allowEmpty = false}) {
   final byDetector = <String, SMKitExerciseData>{
     for (final e in summary.exercises ?? const <SMKitExerciseData>[])
       if (e.exerciseInfo?.exerciseID != null) e.exerciseInfo!.exerciseID!: e,
   };
-  if (!scoredBodyCheckMoves.any((m) => byDetector.containsKey(m.detector))) return null;
+  if (!allowEmpty && !scoredBodyCheckMoves.any((m) => byDetector.containsKey(m.detector))) return null;
 
   final moves = [for (final m in scoredBodyCheckMoves) _moveResult(m, byDetector[m.detector])];
   final order = <String>[];
