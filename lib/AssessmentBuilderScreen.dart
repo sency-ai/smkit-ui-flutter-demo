@@ -156,7 +156,6 @@ class _AssessmentBuilderScreenState extends State<AssessmentBuilderScreen> {
         id: 'demo-custom-assessment',
         name: 'Custom Assessment',
         exercises: exercises,
-        exportInternalInsights: widget.settings.exportAssessmentInsights,
       );
       if (hasTimerBasedRepExercise) {
         await widget.plugin.startCustomizedWorkout(

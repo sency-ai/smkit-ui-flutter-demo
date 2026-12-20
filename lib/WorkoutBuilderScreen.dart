@@ -63,10 +63,11 @@ class BuiltWorkoutExercise {
     this.positionRepSeconds = 5,
   });
 
-  SMKitExercise toExercise({SMKitExerciseDisplayContext? displayContext}) {
+  SMKitExercise toExercise({SMKitExerciseDisplayContext? displayContext, String? logicalExerciseId}) {
     final entry = ExerciseCatalog.byDetector[detector];
     final uiElements = entry?.uiElements ?? _fallbackUiElements;
     return SMKitExercise(
+      logicalExerciseId: logicalExerciseId,
       prettyName: displayNameForDetector(detector),
       totalSeconds: duration,
       videoInstruction:
@@ -225,8 +226,10 @@ class _WorkoutBuilderScreenState extends State<WorkoutBuilderScreen> {
         ? SMKitWorkoutContinuation(
             introSoundKey: null,
             interactionUnlockSoundKey: '',
-            exercises: _continuationExercises
-                .map((item) => item.toExercise())
+            exercises: _continuationExercises.asMap().entries
+                .map((entry) => entry.value.toExercise(
+                      logicalExerciseId: 'continuation-${entry.key + 1}',
+                    ))
                 .toList(),
           )
         : null;
@@ -238,10 +241,11 @@ class _WorkoutBuilderScreenState extends State<WorkoutBuilderScreen> {
         exercises: _workoutExercises.asMap().entries.map((entry) {
           return entry.value.toExercise(
             displayContext: _displayContextFor(entry.key),
+            // Your own ID for the planned set, reported back with its outcome.
+            logicalExerciseId: 'set-${entry.key + 1}',
           );
         }).toList(),
         continuation: continuation,
-        exportInternalInsights: widget.settings.exportAssessmentInsights,
       ),
       modifications: widget.settings.modifications,
       onHandle: widget.onHandle,

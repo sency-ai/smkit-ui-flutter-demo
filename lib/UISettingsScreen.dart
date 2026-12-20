@@ -348,12 +348,6 @@ class _UISettingsScreenState extends State<UISettingsScreen> {
                   _changed(() => settings.exerciseSummaryTimingMetrics = value),
             ),
             _switchTile(
-              'Download assessment insights (iOS only, reconfigure)',
-              settings.includeAssessmentInsights,
-              (value) =>
-                  _changed(() => settings.includeAssessmentInsights = value),
-            ),
-            _switchTile(
               'Automatically preload models (iOS)',
               settings.automaticallyPreloadModels,
               (value) =>
@@ -363,12 +357,6 @@ class _UISettingsScreenState extends State<UISettingsScreen> {
               'Emit diagnostics (iOS)',
               settings.enableDiagnostics,
               (value) => _changed(() => settings.enableDiagnostics = value),
-            ),
-            _switchTile(
-              'Export assessment insights',
-              settings.exportAssessmentInsights,
-              (value) =>
-                  _changed(() => settings.exportAssessmentInsights = value),
             ),
             _stepperTile(
               'Continuation timer',

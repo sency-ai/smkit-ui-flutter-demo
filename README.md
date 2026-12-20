@@ -1,10 +1,10 @@
 # [smkit-ui-flutter-demo](https://github.com/sency-ai/smkit-sdk)
 
-This demo uses the `flutter_smkit_ui` `1.6.4` release.
+This demo uses the `flutter_smkit_ui` `1.6.5` release.
 
 Native versions used by the Flutter SDK:
-- iOS: `SMKitUI` / `SMKit` `2.7.6` (iOS 16+)
-- Android: `com.sency.smkitui:smkitui` / `com.sency.smkit:smkit` / `com.sency.smbase.nativeclient:smbase-native-client` `2.0.4` (Android 7.0 / API 24+)
+- iOS: `SMKitUI` / `SMKit` `2.8.1` (iOS 16+)
+- Android: `com.sency.smkitui:smkitui` / `com.sency.smkit:smkit` / `com.sency.smbase.nativeclient:smbase-native-client` `2.0.8` (Android 7.0 / API 24+)
 
 The app mirrors the native iOS demo structure with a Settings screen, a Build Workout flow, assessment examples, custom assessment examples, workout-from-program examples, feature examples, a Body check, SDK tools, live workout controls and an event log.
 
@@ -33,7 +33,7 @@ Add the Flutter package to your app:
 
 ```yaml
 dependencies:
-  flutter_smkit_ui: 1.6.4
+  flutter_smkit_ui: 1.6.5
 ```
 
 Run:
@@ -53,7 +53,7 @@ Enter your auth key in the app or set `API_PUBLIC_KEY` in `.env`. The `.env` fil
 
 The native setup must include camera permissions and the platform-specific dependency setup described in those guides.
 
-The demo resolves Flutter 1.6.4 from pub.dev, Android 2.0.4 from the Sency artifact repository, and iOS 2.7.6 through CocoaPods.
+The demo resolves Flutter 1.6.5 from pub.dev, Android 2.0.8 from the Sency artifact repository, and iOS 2.8.1 through CocoaPods.
 
 ## Configure
 
@@ -87,7 +87,7 @@ await smkit.configure(
 In the app, `CUSTOMER_CODE` can be supplied in `.env`. UI Settings includes
 configure-time voice choices, coaching frequency, diagnostics, and model preload
 controls. The result screen shows exercise timing, position-rep data, assessment
-insights (iOS only from 1.6.4) and the 1.6.3 summary data (see [Results and Summaries](#results-and-summaries))
+each planned set's outcome and set ID (1.6.5) and the 1.6.3 summary data (see [Results and Summaries](#results-and-summaries))
 when the native SDK returns them. The guidance picker intentionally keeps
 its existing detector catalog for this release.
 
@@ -534,6 +534,7 @@ Per exercise:
 
 | Field | What it holds |
 |---|---|
+| `outcome`, `logicalExerciseId` | How the planned set ended (`completed`, `skipped`, `skipped_before_start`, `ended_early`, `not_started`, `switched`, `rest_inserted`, `paired_exercise_skipped`) and the ID you gave it with `SMKitExercise.logicalExerciseId`. Sets that never started are listed too. The Build Workout screen names its sets `set-1`, `set-2`, … (1.6.5) |
 | `summaryBreakdown.performance` | `SMKitRepsPerformance` (reps done and target), `SMKitTimePerformance` (seconds held and target) or `SMKitRomPerformance` (peak ROM and target), with the performance score |
 | `summaryBreakdown.technique` | Technique score and how often each feedback occurred |
 | `intervalInsights` | One `SMKitFormInterval` per rep (`kind: 'rep'`) or per second of a hold (`kind: 'holdSecond'`): `form` (`clean`, `correction`, `outOfPosition`, `unknown`), `feedbackIds`, and `bpm` when heart rate is available |
