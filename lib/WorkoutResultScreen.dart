@@ -160,6 +160,11 @@ class WorkoutResultScreen extends StatelessWidget {
             Text(
               'Duration: ${exercise.startTime ?? '—'} → ${exercise.endTime ?? '—'}',
             ),
+            if (exercise.outcome != null || exercise.logicalExerciseId != null)
+              Text(
+                'Outcome: ${exercise.outcome ?? '—'}'
+                '${exercise.logicalExerciseId == null ? '' : ' (set ${exercise.logicalExerciseId})'}',
+              ),
             if (exercise.originalDetector != null ||
                 exercise.switchedToDetector != null)
               Text(
